@@ -90,7 +90,6 @@ export const MyTicketsPage = () => {
               <tr key={t.id} className="border-b">
                 <td>{t.id}</td><td>{t.resourceName}</td><td>{t.description}</td>
                 <td><StatusBadge status={t.status} /></td>
-                {/* solo se puede cerrar si esta abierta */}
                 <td>{t.status === "OPEN" && <button onClick={() => cerrar(t.id)} className="text-red-600">Cerrar</button>}</td>
               </tr>
             ))}

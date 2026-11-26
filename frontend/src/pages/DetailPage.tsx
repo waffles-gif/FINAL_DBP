@@ -34,7 +34,7 @@ const DetailPage = () => {
 
     const texto = descripcion.trim();
     if (texto.length < 10 || texto.length > 200) {
-      setErrorCampo("la descripción tiene que tener entre 10 y 200 caracteres");
+      setErrorCampo("la descripción tiene que tener entre 10 - 200 caracteres");
       return;
     }
     setErrorCampo("");
@@ -42,12 +42,11 @@ const DetailPage = () => {
     setEnviando(true);
     try {
       await createTicket(id, texto);
-      setOk("Ssolicitud enviada correctamente");
+      setOk("Solicitud enviada correctamente");
       setDescripcion("");
       await cargar();
     } catch (err) {
       setErrorCampo(getErrorMsg(err));
-      // 409 LOCATION_CLOSED -> el aula se cerro, aviso y vuelvo a pedir el detalle
       if (axios.isAxiosError(err) && err.response?.data.code === "LOCATION_CLOSED") {
         setErrorCampo("El espacio está cerrado y no admite solicitudes");
         await cargar();
